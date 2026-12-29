@@ -1,0 +1,13 @@
+name: Build Android APK
+on: push: branches: [ main]
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v3
+- name: Build project
+uses: game-ci/unity-builder@v4
+with: targetPlatform: Android androidAppBundle: false
+- name: Upload Artifact
+uses: actions/upload-artifact@v3
+with: name: Android-APK path: build/Android/*.apk
